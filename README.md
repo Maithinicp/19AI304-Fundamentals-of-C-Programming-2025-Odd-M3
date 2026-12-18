@@ -28,7 +28,66 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+
+#include <stdio.h>
+
+int main()
+
+{
+
+    int num, rem, i = 0;
+
+    int binary[32]; // Array to store binary digits (32 bits for safety)
+
+    printf("Enter a decimal number: ");
+
+    scanf("%d", &num);
+
+    if (num == 0)
+
+    {
+    
+        printf("Binary: 0\n");
+        
+        return 0;
+    
+    }
+
+    int temp = num; 
+
+    while (num > 0)
+    
+    {
+    
+        rem = num % 2;
+     
+        binary[i] = rem;
+        
+        i++;
+        
+        num = num / 2;
+    
+    }
+
+    printf("Binary of %d is: ", temp);
+
+    for (int k = i - 1; k >= 0; k--)
+    
+    {
+    
+        printf("%d", binary[k]);
+    
+    }
+    
+    printf("\n");
+
+    return 0;
+
+}
 # Output:
+
+<img width="470" height="261" alt="image" src="https://github.com/user-attachments/assets/d0b15102-ccb8-424f-aaf9-3745d1e2abcb" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +126,127 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+
+#include <stdio.h>
+
+int main()
+
+{
+
+    int i, j, k, m;
+
+    int min, max;
+    
+    int pos[2];
+    
+    int flag = 0;
+
+    printf("Enter the order of the square matrix: ");
+
+    scanf("%d", &m);
+
+    int matrix[m][m];
+
+    printf("Enter the elements of the matrix:\n");
+   
+    for (i = 0; i < m; i++)
+    
+    {
+    
+        for (j = 0; j < m; j++)
+        
+        {
+        
+            scanf("%d", &matrix[i][j]);
+        
+        }
+    
+    }
+
+    printf("The matrix is:\n");
+   
+    for (i = 0; i < m; i++)
+    
+    {
+    
+        for (j = 0; j < m; j++)
+        
+        {
+        
+            printf("%d\t", matrix[i][j]);
+        
+        }
+        
+        printf("\n");
+    
+    }
+
+    for (i = 0; i < m; i++)
+    {
+        
+        min = matrix[i][0];
+        
+        pos[1] = 0; // Column of min
+
+        for (j = 1; j < m; j++)
+        
+        {
+         
+            if (matrix[i][j] < min)
+            
+            {
+            
+                min = matrix[i][j];
+                
+                pos[1] = j;
+            
+            }
+        
+        }
+
+        max = matrix[0][pos[1]];
+
+        for (k = 1; k < m; k++)
+        
+        {
+        
+            if (matrix[k][pos[1]] > max)
+            
+            {
+            
+                max = matrix[k][pos[1]];
+                
+                pos[0] = k;
+            
+            }
+        
+        }
+
+        if (min == max && pos[0] == i)
+
+        {
+        
+            printf("Saddle point found: %d at position (%d, %d)\n", min, i, pos[1]);
+            
+            flag = 1;
+            
+            break;
+        
+        }
+    
+    }
+
+    if (flag == 0)
+    
+        printf("No saddle point found in the matrix.\n");
+
+    return 0;
+
+}
 # Output:
+
+<img width="522" height="330" alt="image" src="https://github.com/user-attachments/assets/a38c3e6e-ecbe-45e1-9686-af682a3362a7" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +280,64 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+
+#include <stdio.h>
+
+int main()
+
+{
+
+    char s[100], d[100]; // s = original string, d = reversed string
+    
+    int i, j, length = 0;
+
+    // Step 4: Read the string (including spaces)
+    
+    printf("Enter a string: ");
+    
+    scanf("%[^\n]s", s);
+
+    // Step 5: Find length of the string
+    
+    while (s[length] != '\0')
+    
+    {
+    
+        length++;
+    
+    }
+
+    // Step 6: Initialize counter for reversed string
+    
+    j = 0;
+
+    // Step 7: Copy characters in reverse order
+    
+    for (i = length - 1; i >= 0; i--)
+    
+    {
+    
+        d[j] = s[i];
+        
+        j++;
+    
+    }
+
+    // Step 8: Terminate the reversed string
+    
+    d[j] = '\0';
+
+    // Step 9: Print the reversed string
+    
+    printf("Reversed string: %s\n", d);
+
+    return 0;
+
+}
 # Output:
+
+<img width="456" height="272" alt="image" src="https://github.com/user-attachments/assets/43a88c2a-d769-4e36-af7c-64782ff16c79" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +371,73 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+
+#include <stdio.h>
+
+#include <string.h>
+
+int main()
+
+{
+
+    char s[100];
+    
+    int visited[256] = {0}; // To mark counted characters
+    
+    int i, j, n, count;
+
+    // Step 4: Read the string
+    
+    printf("Enter a string: ");
+    
+    scanf("%[^\n]", s);
+
+    // Step 5: Calculate length
+    
+    n = strlen(s);
+
+    // Step 6: Count frequency of each character
+    
+    printf("Character frequencies:\n");
+    
+    for (i = 0; i < n; i++)
+    
+    {
+    
+        if (visited[(unsigned char)s[i]] == 0) // If not yet counted
+        
+        {
+        
+            count = 0;
+            
+            for (j = 0; j < n; j++)
+            
+            {
+            
+                if (s[i] == s[j])
+                
+                    count++;
+            
+            }
+            
+            printf("%c: %d\n", s[i], count);
+            
+            visited[(unsigned char)s[i]] = 1; // Mark as counted
+        
+        }
+    
+    }
+
+    return 0;
+
+}
+
+
 # Output:
+
+<img width="362" height="332" alt="image" src="https://github.com/user-attachments/assets/57994d9c-3b8b-4353-9626-6c6c50a3500d" />
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +471,123 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+
+#include <stdio.h>
+
+#include <string.h>
+
+int main()
+
+{
+
+    char str[200];
+    
+    char words[50][50]; // Supports up to 50 words of 50 chars each
+    
+    int i = 0, j = 0, k = 0, wordCount = 0;
+
+    // Step 4: Read input string
+    
+    printf("Enter a string: ");
+    
+    scanf("%[^\n]s", str);
+
+    // Step 5: Split string into words
+    
+    while (str[i] != '\0')
+    
+    {
+    
+        if (str[i] != ' ')
+        
+        {
+        
+            words[wordCount][j++] = str[i];
+        
+        }
+        
+        else
+        
+        {
+        
+            if (j != 0) // End of a word
+            
+            {
+            
+                words[wordCount][j] = '\0';
+                
+                wordCount++;
+                
+                j = 0;
+            
+            }
+        
+        }
+        
+        i++;
+    
+    }
+    
+    if (j != 0) // Last word
+    
+    {
+     
+        words[wordCount][j] = '\0';
+        
+        wordCount++;
+    
+    }
+
+    // Step 6: Remove duplicates
+    
+    for (i = 0; i < wordCount; i++)
+    
+    {
+    
+        if (words[i][0] == '\0') // Already marked
+        
+            continue;
+        
+        for (j = i + 1; j < wordCount; j++)
+        
+        {
+        
+            if (strcmp(words[i], words[j]) == 0)
+            
+            {
+            
+                words[j][0] = '\0'; // Mark duplicate
+            
+            }
+        
+        }
+    
+    }
+
+    // Step 7: Print unique words
+    
+    printf("String with unique words: ");
+    
+    for (i = 0; i < wordCount; i++)
+    
+    {
+    
+        if (words[i][0] != '\0')
+        
+            printf("%s ", words[i]);
+    
+    }
+    
+    printf("\n");
+
+    return 0;
+
+}
+
 # Output:
+
+<img width="451" height="223" alt="image" src="https://github.com/user-attachments/assets/3433980b-5c75-41df-9c42-da4278bebbce" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
